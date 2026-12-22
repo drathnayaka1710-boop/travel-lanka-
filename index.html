@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Lanka | Discover the Beauty of Sri Lanka</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <i class="fa-solid fa-leaf"></i> Travel<span>Lanka</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#packages">Packages</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-gold nav-cta">Book Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="hero-badge"><i class="fa-solid fa-compass"></i> Explore Paradise</span>
+      <h1>Discover the Beauty of Sri Lanka</h1>
+      <p>Your Journey Begins Here – Explore Paradise with Travel Lanka.</p>
+      <div class="hero-buttons">
+        <a href="#destinations" class="btn btn-primary">Explore Destinations</a>
+        <a href="#packages" class="btn btn-outline">View Packages</a>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-wrapper container">
+      <form id="searchForm" class="search-bar">
+        <div class="search-group">
+          <i class="fa-solid fa-location-dot"></i>
+          <input type="text" id="searchInput" placeholder="Search destinations (e.g., Ella, Sigiriya, Galle)..." />
+        </div>
+        <div class="search-group">
+          <i class="fa-solid fa-suitcase-rolling"></i>
+          <select id="experienceSelect">
+            <option value="all">All Experiences</option>
+            <option value="Beach Adventures">Beach Adventures</option>
+            <option value="Wildlife Safaris">Wildlife Safaris</option>
+            <option value="Mountain Hiking">Mountain Hiking</option>
+            <option value="Cultural Experiences">Cultural Experiences</option>
+            <option value="Waterfall Exploring">Waterfall Exploring</option>
+            <option value="Surfing">Surfing</option>
+            <option value="Train Journeys">Train Journeys</option>
+            <option value="Camping and Nature">Camping and Nature</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-gold">
+          <i class="fa-solid fa-magnifying-glass"></i> Search
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Popular Destinations -->
+  <section id="destinations" class="section bg-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Top Picks</span>
+        <h2>Popular Destinations</h2>
+        <p>From misty highlands and ancient rock fortresses to golden southern beaches.</p>
+      </div>
+
+      <!-- Interactive Filter Buttons -->
+      <div class="filter-buttons reveal" id="destFilters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="hill">Hills & Nature</button>
+        <button class="filter-btn" data-filter="beach">Beaches</button>
+        <button class="filter-btn" data-filter="culture">Heritage & Culture</button>
+        <button class="filter-btn" data-filter="wildlife">Wildlife</button>
+      </div>
+
+      <div class="grid-3" id="destinationsGrid">
+        <!-- Cards rendered dynamically by script.js -->
+      </div>
+      <p id="noResultsMsg" class="no-results hidden">No destinations match your search. Try another keyword!</p>
+    </div>
+  </section>
+
+  <!-- Travel Experiences -->
+  <section id="experiences" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Curated Adventures</span>
+        <h2>Travel Experiences</h2>
+        <p>Choose your vibe and experience the island the way you love most.</p>
+      </div>
+
+      <div class="grid-4" id="experiencesGrid">
+        <div class="exp-card reveal" data-exp="Beach Adventures">
+          <i class="fa-solid fa-umbrella-beach"></i>
+          <h3>Beach Adventures</h3>
+          <p>Relax on golden shores, snorkel coral reefs, and catch breathtaking sunsets.</p>
+        </div>
+        <div class="exp-card reveal" data-exp="Wildlife Safaris">
+          <i class="fa-solid fa-paw"></i>
+          <h3>Wildlife Safaris</h3>
+          <p>Spot leopards, elephants, and exotic birds inside lush national parks.</p>
+        </div>
+        <div class="exp-card reveal" data-exp="Mountain Hiking">
+          <i class="fa-solid fa-person-hiking"></i>
+          <h3>Mountain Hiking</h3>
+          <p>Trek scenic peaks like Ella Rock, Little Adam's Peak, and Knuckles Range.</p>
+        </div>
+        <div class="exp-card reveal" data-exp="Cultural Experiences">
+          <i class="fa-solid fa-gopuram"></i>
+          <h3>Cultural Experiences</h3>
+          <p>Explore UNESCO heritage cities, sacred temples, and traditional dance.</p>
+        </div>
+        <div class="exp-card reveal" data-exp="Waterfall Exploring">
+          <i class="fa-solid fa-water"></i>
+          <h3>Waterfall Exploring</h3>
+          <p>Discover cascading wonders hidden across the central highlands.</p>
+        </div>
+        <div class="exp-card reveal" data-exp="Surfing">
+          <i class="fa-solid fa-person-snowboarding"></i>
+          <h3>Surfing</h3>
+          <p>Ride world-class waves in Arugam Bay, Weligama, and Hikkaduwa.</p>
+        </div>
+        <div class="exp-card reveal" data-exp="Train Journeys">
+          <i class="fa-solid fa-train"></i>
+          <h3>Train Journeys</h3>
+          <p>Take the iconic blue train winding through misty emerald tea estates.</p>
+        </div>
+        <div class="exp-card reveal" data-exp="Camping and Nature">
+          <i class="fa-solid fa-campground"></i>
+          <h3>Camping and Nature</h3>
+          <p>Sleep under the stars surrounded by serene forests and mountain air.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tour Packages -->
+  <section id="packages" class="section bg-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Sample Itineraries</span>
+        <h2>Tour Packages</h2>
+        <p>Customizable Sri Lankan tours designed for every budget and schedule. <em>(All prices are sample LKR estimates per person.)</em></p>
+      </div>
+
+      <div class="grid-2" id="packagesGrid">
+        <!-- Package 1 -->
+        <article class="package-card reveal">
+          <div class="package-img">
+            <img src="https://images.unsplash.com/photo-1586613835341-78c143aef52c?auto=format&fit=crop&w=800&q=80" alt="3 Days Sri Lanka Tour - Sigiriya" loading="lazy" />
+            <span class="package-badge">Popular</span>
+          </div>
+          <div class="package-body">
+            <div class="package-meta">
+              <span><i class="fa-regular fa-clock"></i> 3 Days / 2 Nights</span>
+              <span class="price">LKR 65,000 <small>(Sample)</small></span>
+            </div>
+            <h3>3 Days Sri Lanka Tour</h3>
+            <p>A quick heritage and hill-country escape covering Sigiriya, Dambulla Cave Temple, and Kandy.</p>
+            <div class="package-actions">
+              <button class="btn btn-outline-dark view-details-btn" data-pkg="3 Days Sri Lanka Tour" data-price="LKR 65,000" data-duration="3 Days / 2 Nights" data-desc="Day 1: Airport pickup & Sigiriya Lion Rock. Day 2: Dambulla Caves & Kandy Temple of the Tooth. Day 3: Royal Botanical Gardens & return.">View Details</button>
+              <button class="btn btn-primary book-pkg-btn" data-dest="Sigiriya & Kandy">Book Now</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Package 2 -->
+        <article class="package-card reveal">
+          <div class="package-img">
+            <img src="https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=800&q=80" alt="5 Days Adventure Tour - Ella Train" loading="lazy" />
+            <span class="package-badge gold">Best Seller</span>
+          </div>
+          <div class="package-body">
+            <div class="package-meta">
+              <span><i class="fa-regular fa-clock"></i> 5 Days / 4 Nights</span>
+              <span class="price">LKR 115,000 <small>(Sample)</small></span>
+            </div>
+            <h3>5 Days Adventure Tour</h3>
+            <p>Experience white-water rafting in Kitulgala, hiking in Ella, the scenic train ride, and a Yala safari.</p>
+            <div class="package-actions">
+              <button class="btn btn-outline-dark view-details-btn" data-pkg="5 Days Adventure Tour" data-price="LKR 115,000" data-duration="5 Days / 4 Nights" data-desc="Day 1: Kitulgala rafting. Day 2: Nuwara Eliya tea country. Day 3: Scenic train to Ella & Nine Arch Bridge. Day 4: Yala National Park safari. Day 5: South coast return.">View Details</button>
+              <button class="btn btn-primary book-pkg-btn" data-dest="Ella & Yala National Park">Book Now</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Package 3 -->
+        <article class="package-card reveal">
+          <div class="package-img">
+            <img src="https://images.unsplash.com/photo-1578530332818-6ba472e67b9f?auto=format&fit=crop&w=800&q=80" alt="7 Days Island Explorer - Mirissa" loading="lazy" />
+          </div>
+          <div class="package-body">
+            <div class="package-meta">
+              <span><i class="fa-regular fa-clock"></i> 7 Days / 6 Nights</span>
+              <span class="price">LKR 165,000 <small>(Sample)</small></span>
+            </div>
+            <h3>7 Days Island Explorer</h3>
+            <p>The ultimate blend of culture, misty mountains, wildlife safaris, and sunny southern beaches.</p>
+            <div class="package-actions">
+              <button class="btn btn-outline-dark view-details-btn" data-pkg="7 Days Island Explorer" data-price="LKR 165,000" data-duration="7 Days / 6 Nights" data-desc="Includes Sigiriya, Kandy, Nuwara Eliya, Ella, Yala Safari, Mirissa whale watching, and Galle Fort sunset walk.">View Details</button>
+              <button class="btn btn-primary book-pkg-btn" data-dest="Mirissa & Galle Fort">Book Now</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Package 4 -->
+        <article class="package-card reveal">
+          <div class="package-img">
+            <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80" alt="10 Days Complete Sri Lanka Tour" loading="lazy" />
+            <span class="package-badge">Complete</span>
+          </div>
+          <div class="package-body">
+            <div class="package-meta">
+              <span><i class="fa-regular fa-clock"></i> 10 Days / 9 Nights</span>
+              <span class="price">LKR 245,000 <small>(Sample)</small></span>
+            </div>
+            <h3>10 Days Complete Sri Lanka Tour</h3>
+            <p>A comprehensive island journey from Anuradhapura & Trincomalee to Ella, Yala, and Galle Fort.</p>
+            <div class="package-actions">
+              <button class="btn btn-outline-dark view-details-btn" data-pkg="10 Days Complete Sri Lanka Tour" data-price="LKR 245,000" data-duration="10 Days / 9 Nights" data-desc="Full island loop featuring Anuradhapura, Sigiriya, Trincomalee beaches, Kandy, Nuwara Eliya, Ella, Yala, Mirissa, and Galle Fort.">View Details</button>
+              <button class="btn btn-primary book-pkg-btn" data-dest="Complete Sri Lanka">Book Now</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about" class="section">
+    <div class="container about-grid">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=900&q=80" alt="Sri Lanka Tea Plantations" loading="lazy" />
+        <div class="about-exp-badge">
+          <strong>100%</strong>
+          <span>Local Expertise</span>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <span class="section-tag">About Us</span>
+        <h2>Crafting Unforgettable Sri Lankan Journeys</h2>
+        <p>At <strong>Travel Lanka</strong>, we help local and international travelers discover the true soul of Sri Lanka through authentic, seamless, and unforgettable travel experiences.</p>
+        <div class="mission-box">
+          <h4><i class="fa-solid fa-bullseye"></i> Our Mission</h4>
+          <p>To showcase Sri Lanka's natural beauty, rich heritage, and warm hospitality while ensuring sustainable, safe, and personalized travel for every guest.</p>
+        </div>
+        <h4 class="why-title">Why Choose Travel Lanka?</h4>
+        <ul class="about-features">
+          <li><i class="fa-solid fa-circle-check"></i> <strong>Professional Service:</strong> Dedicated travel planners and licensed tour guides.</li>
+          <li><i class="fa-solid fa-circle-check"></i> <strong>Local Travel Experiences:</strong> Hidden gems, authentic cuisine, and cultural immersion.</li>
+          <li><i class="fa-solid fa-circle-check"></i> <strong>Safe & Comfortable Journeys:</strong> Modern air-conditioned vehicles and 24/7 support.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section bg-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Visual Journey</span>
+        <h2>Gallery</h2>
+        <p>A glimpse into Sri Lanka's beaches, mountains, wildlife, temples, and waterfalls.</p>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1586613835341-78c143aef52c?auto=format&fit=crop&w=700&q=80" alt="Sigiriya Rock Fortress" loading="lazy" /><span>Heritage</span></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=700&q=80" alt="Nine Arch Bridge Ella" loading="lazy" /><span>Mountains</span></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1578530332818-6ba472e67b9f?auto=format&fit=crop&w=700&q=80" alt="Mirissa Beach" loading="lazy" /><span>Beaches</span></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=700&q=80" alt="Sri Lankan Elephant Wildlife" loading="lazy" /><span>Wildlife</span></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=700&q=80" alt="Sri Lanka Waterfall" loading="lazy" /><span>Waterfalls</span></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1588416936097-41850ab3d86d?auto=format&fit=crop&w=700&q=80" alt="Galle Fort Lighthouse" loading="lazy" /><span>Culture</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews (Demo Content) -->
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Demo Testimonials</span>
+        <h2>Customer Reviews</h2>
+        <p><em>Note: The reviews below are demonstration content for preview purposes.</em></p>
+      </div>
+      <div class="grid-3">
+        <div class="review-card reveal">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p>"The 7-day Island Explorer tour was seamless! Our driver was friendly and the train ride to Ella was unforgettable."</p>
+          <div class="reviewer">
+            <img src="https://i.pravatar.cc/100?img=32" alt="Sarah Jenkins" />
+            <div>
+              <strong>Sarah Jenkins</strong>
+              <span>United Kingdom (Sample)</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p>"Spotting a leopard at Yala National Park and watching the sunset at Galle Fort were the highlights of our trip."</p>
+          <div class="reviewer">
+            <img src="https://i.pravatar.cc/100?img=11" alt="Kasun Perera" />
+            <div>
+              <strong>Kasun Perera</strong>
+              <span>Sri Lanka (Sample)</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <p>"Professional service from start to finish. Travel Lanka customized every stop to fit our family perfectly."</p>
+          <div class="reviewer">
+            <img src="https://i.pravatar.cc/100?img=47" alt="Elena Rostova" />
+            <div>
+              <strong>Elena Rostova</strong>
+              <span>Germany (Sample)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact and Booking -->
+  <section id="contact" class="section bg-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Get In Touch</span>
+        <h2>Contact & Booking</h2>
+        <p>Ready to plan your Sri Lankan getaway? Send us your details and we will reply promptly.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Let's Plan Your Trip</h3>
+          <p>Reach out to our team for custom itineraries, hotel bookings, airport transfers, and guided tours.</p>
+          <div class="info-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div><strong>Address</strong><span>No. 42 Galle Road, Colombo 03, Sri Lanka</span></div>
+          </div>
+          <div class="info-item">
+            <i class="fa-solid fa-phone"></i>
+            <div><strong>Phone</strong><span>+94 11 234 5678 / +94 77 123 4567</span></div>
+          </div>
+          <div class="info-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div><strong>Email</strong><span>hello@travellanka.example.com</span></div>
+          </div>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="booking-form reveal" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" placeholder="john@example.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="+94 77 123 4567" required />
+            </div>
+            <div class="form-group">
+              <label for="destination">Destination *</label>
+              <select id="destination" required>
+                <option value="">Select a destination</option>
+                <option value="Ella">Ella</option>
+                <option value="Sigiriya">Sigiriya</option>
+                <option value="Kandy">Kandy</option>
+                <option value="Galle Fort">Galle Fort</option>
+                <option value="Mirissa">Mirissa</option>
+                <option value="Nuwara Eliya">Nuwara Eliya</option>
+                <option value="Yala National Park">Yala National Park</option>
+                <option value="Arugam Bay">Arugam Bay</option>
+                <option value="Anuradhapura">Anuradhapura</option>
+                <option value="Trincomalee">Trincomalee</option>
+                <option value="Complete Sri Lanka">Complete Sri Lanka Tour</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="travelDate">Travel Date *</label>
+              <input type="date" id="travelDate" required />
+            </div>
+            <div class="form-group">
+              <label for="travelers">Number of Travelers *</label>
+              <input type="number" id="travelers" min="1" max="30" value="2" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Tell us about your preferences, hotel style, or special requests..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Submit Booking Request</button>
+          <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#home" class="logo footer-logo"><i class="fa-solid fa-leaf"></i> Travel<span>Lanka</span></a>
+        <p>Your trusted partner for exploring the tropical paradise of Sri Lanka with comfort, safety, and local insight.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Destinations</h4>
+        <ul>
+          <li><a href="#destinations">Ella</a></li>
+          <li><a href="#destinations">Sigiriya</a></li>
+          <li><a href="#destinations">Kandy</a></li>
+          <li><a href="#destinations">Galle Fort</a></li>
+          <li><a href="#destinations">Mirissa</a></li>
+          <li><a href="#destinations">Yala National Park</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Details</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> Colombo 03, Sri Lanka</li>
+          <li><i class="fa-solid fa-phone"></i> +94 11 234 5678</li>
+          <li><i class="fa-solid fa-envelope"></i> hello@travellanka.example.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Travel Lanka. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Package Details Modal -->
+  <div id="packageModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
+      <h3 id="modalTitle">Package Title</h3>
+      <p class="modal-meta"><span id="modalDuration"></span> | <strong id="modalPrice"></strong></p>
+      <p id="modalDesc"></p>
+      <a href="#contact" class="btn btn-primary" id="modalBookBtn">Book This Package</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
